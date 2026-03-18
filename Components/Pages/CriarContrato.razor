@@ -1,0 +1,47 @@
+@page "/criar-contrato"
+
+<h3>Criar Contrato</h3>
+
+<div>
+    <label>Nome:</label>
+    <input @bind="nome" type="text"/>
+</div>
+
+<div>
+    <label>CPF:</label>
+    <input @bind="cpf" type="text"/>
+</div>
+
+<div>
+    <label>Endereço:</label>
+    <input @bind="endereco" type="text"/>
+</div>
+
+<button @onclick="GerarContrato">Gerar Contrato</button>
+
+@if (mostrarContrato) 
+{
+    <div>
+        <h4>Contrato</h4>
+
+        <p>Contratante: @nome</p>
+        <p>CPF: @cpf</p>
+        <p>Endereço: @endereco</p>
+    </div>
+}
+
+@code {
+    string? nome;
+    string? cpf;
+    string? endereco;
+    bool mostrarContrato = true;
+
+    void GerarContrato()
+    {
+        Console.WriteLine(nome);
+        Console.WriteLine(cpf);
+        Console.WriteLine(endereco);
+        mostrarContrato = true; 
+    }
+
+}
